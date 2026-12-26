@@ -14,5 +14,5 @@ N('c',48,607,270,132,'PELANGGAN|PK pelanggan_id','entity'),N('r',463,587,325,180
 ],[E('actor','u1'),E('u1','u2'),E('staff','u2'),E('in','process','data'),E('store','process','jadwal/tarif'),E('process','output','hasil'),E('c','r','1 : N'),E('f','r','1 : N')],[[42,30,'A · USE CASE'],[42,212,'B · DFD KONSEPTUAL'],[42,556,'C · ERD']]);
 render('p13',488,[
 N('c',40,62,290,130,'PELANGGAN|PK id|nama','entity'),N('r',470,45,300,166,'RESERVASI|PK id|FK pelanggan_id|FK fasilitas_id|jam, status','entity'),N('f',909,62,290,130,'FASILITAS|PK id|nama, tarif','entity'),
-N('join',470,278,300,88,'INNER JOIN|berdasarkan FK → PK'),N('query',470,390,300,70,'SELECT · WHERE · ORDER BY')
+N('join',470,278,300,88,'INNER JOIN|berdasarkan FK ke PK'),N('query',419,390,402,70,'SELECT · WHERE · ORDER BY')
 ],[E('c','r','1 : N'),E('f','r','1 : N'),E('r','join'),E('join','query')],[[40,30,'MODEL RELASIONAL & QUERY']]);

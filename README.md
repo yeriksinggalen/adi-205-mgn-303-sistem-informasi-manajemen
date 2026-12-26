@@ -13,3 +13,5 @@ Jalankan `python3 -m http.server 8767`, kemudian buka http://127.0.0.1:8767/ . T
 Repositori ini terpisah dari [SIM Praktik Wisata](https://github.com/yeriksinggalen/sim-praktik-wisata), yang merupakan materi pendamping.
 
 P03 mencakup model izin akses ERP/CRM/SCM; P07 menampilkan pivot dua dimensi; P09 membandingkan gate Waterfall dengan iterasi Agile; P13 menyediakan lab SQL baca terbatas pada data sintetis (SELECT, INNER JOIN, WHERE sederhana, ORDER BY). P15 membandingkan rasio integrasi dengan sasaran. P14 adalah analog browser dari langkah Access, bukan Microsoft Access aktual. Dataset latihan berbeda antar modul.
+
+Versi visual menambahkan 15 ilustrasi SVG asli (beranda dan 14 konsep), kartu bergambar, dan bagan Draw.io yang ditampilkan sebelum simulator. Ilustrasi bukan foto organisasi kasus. Sumber dan penjelasan panjang tersedia pada bagian detail yang dapat dibuka. Hasil tangkapan layar desktop/mobile berasal dari UI aktual. Regenerasi ilustrasi: `node tests/generate-illustrations.mjs`.
