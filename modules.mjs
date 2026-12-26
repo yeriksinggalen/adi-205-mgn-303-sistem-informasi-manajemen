@@ -23,3 +23,31 @@ M('p15','Evaluasi Sistem, Dashboard dan Rekomendasi Keputusan','Evaluasi & dashb
 ];
 export const phases=['Fondasi SIM','Keputusan manajerial','Pengembangan sistem'];
 export const getDefault=m=>Object.fromEntries(m.controls.map(c=>[c.key,c.value]));
+
+// Approved 14-meeting revision. Canonical route IDs remain unchanged.
+const revision={
+p01:{title:'Fondasi Sistem Informasi Manajemen',short:'Fondasi SIM',summary:'Hubungkan manusia, proses, data dan teknologi. Bedakan transaksi mentah, informasi terverifikasi dan keputusan manajerial; periksa rekonsiliasi sebelum menafsirkan laporan.'},
+p02:{title:'Infrastruktur TI dan Integrasi Data',short:'Infrastruktur & integrasi',summary:'Pahami perangkat, aplikasi, jaringan, basis data dan interoperabilitas. Ukur bagaimana validasi, duplikasi dan sinkronisasi memengaruhi kualitas informasi.'},
+p03:{title:'ERP, CRM, SCM, Keamanan dan Etika Digital',short:'ERP · CRM · SCM',summary:'ERP mengintegrasikan operasi internal; CRM melayani hubungan pelanggan; SCM mengoordinasikan pasokan. Integrasikan data dengan prinsip akses minimal, persetujuan, dan jejak audit.',diagram:['CRM · pelanggan','ERP · transaksi','SCM · pasokan','Kontrol & audit','Pelaporan'],question:'Apakah efisiensi integrasi dicapai tanpa mengorbankan akses dan privasi?',formula:'Waktu terpisah = transaksi × modul × menit; terintegrasi = transaksi × menit. Matriks peran menentukan izin contoh, keputusan audit dan minimisasi data; bukan konfigurasi keamanan nyata.'},
+p04:{title:'Sistem Pendukung Keputusan dan Analisis What-If',short:'DSS & What-If',summary:'Gunakan model what-if untuk membandingkan kontribusi, margin, volume dan target; keputusan bergantung pada asumsi, bukan angka keluaran saja.'},
+p05:{title:'Pengambilan Keputusan Manajerial Berbasis Data',short:'Keputusan berbasis data'},
+p06:{title:'AI dalam Sistem Informasi Manajemen',short:'AI dalam SIM',summary:'Uji prakiraan dengan ketidakpastian, biaya manfaat dan penelaahan manusia; simulator tidak melatih atau mengklaim menjalankan model AI nyata.'},
+p07:{title:'Analisis Data dan Dashboard dengan PivotTable',short:'PivotTable & dashboard',summary:'Bentuk tabel pivot baris–kolom dan dashboard dari data transaksi sintetis. Saring periode, pilih ukuran, bandingkan kategori, dan bedakan rata-rata total dari rata-rata kelompok.',diagram:['Tabel transaksi','Saring periode','Dimensi baris & kolom','Ukuran agregat','Pivot & dashboard'],formula:'SUM, COUNT, dan AVERAGE dihitung dari record sintetis yang lolos filter. Grand total rata-rata dihitung dari seluruh record, bukan mean of means.'},
+p09:{title:'Siklus Pengembangan Sistem Informasi (SDLC)',short:'Siklus SDLC',summary:'Bandingkan urutan Waterfall dan siklus Agile. Bukti kebutuhan, desain, pembangunan, pengujian serta kesiapan operasi tetap harus diperiksa, baik melalui gate maupun iterasi.'},
+p10:{title:'Perencanaan Sistem dan Studi Kelayakan',short:'Perencanaan & kelayakan'},
+p11:{title:'Analisis Kebutuhan, Use Case, DFD dan ERD',short:'Kebutuhan & model'},
+p12:{title:'Desain Sistem dan Pengembangan Prototipe',short:'Desain & prototipe'},
+p13:{title:'Basis Data Relasional dan SQL',short:'Relasi & SQL',summary:'Terapkan primary key, foreign key, integritas referensial, JOIN dan SELECT. Uji validitas reservasi lalu jalankan kueri baca dalam lab SQL terbatas dengan data sintetis.',diagram:['Pelanggan (PK)','Reservasi (PK, FK)','Fasilitas (PK)','INNER JOIN','SELECT · WHERE'],formula:'Validasi PK unik dan FK valid. Lab kueri menjalankan subset SELECT, INNER JOIN, WHERE dan ORDER BY secara lokal; bukan DBMS produksi.'},
+p14:{title:'Implementasi Sistem dengan Microsoft Access',short:'Microsoft Access',summary:'Ikuti alur tabel, relasi, query, form, dan report melalui simulasi browser. Ini bukan antarmuka atau aplikasi Microsoft Access aktual.'},
+p15:{title:'Evaluasi Kinerja, Dashboard dan Integrasi Sistem',short:'Evaluasi & integrasi',summary:'Gabungkan indikator pemanfaatan, pendapatan, pembatalan dan rasio integrasi. Bandingkan terhadap target dan pisahkan kualitas data dari kinerja operasi.',diagram:['Data transaksi','Validasi & integrasi','KPI & indikator mutu','Dashboard','Rekomendasi'],formula:'Pemanfaatan = (pesanan valid − pembatalan valid) ÷ slot; pendapatan = slot selesai × nilai/slot. Rasio integrasi = data berhasil sinkron ÷ data sumber. Data hipotetis.'}
+};
+for(const m of modules)Object.assign(m,revision[m.id]);
+const byId=id=>modules.find(m=>m.id===id);
+byId('p03').controls.push(O('role','Peran pengguna','sales',[['sales','CRM · layanan pelanggan'],['warehouse','SCM · gudang'],['finance','ERP · keuangan']]),O('task','Permintaan akses','profile',[['profile','Ringkasan profil pelanggan'],['inventory','Status persediaan'],['payment','Ringkasan pembayaran']]),B('audit','Jejak audit diaktifkan',true),B('purpose','Tujuan penggunaan data sah dan terbatas',true));
+byId('p03').source.push(S('CISA','Prinsip least privilege dan kontrol akses','https://www.cisa.gov/sites/default/files/publications/AA22-137A-Weak_Security_Controls_and_Practices_Routinely_Exploited_for_Initial_Access.pdf'));
+byId('p07').controls.push(O('column','Kelompok kolom','shift',[['shift','Periode'],['kanal','Kanal'],['produk','Produk'],['none','Tanpa kolom']]));
+byId('p07').source.push(S('Microsoft Support','Create a PivotTable to analyze worksheet data','https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data'));
+byId('p09').controls.push(O('method','Pendekatan SDLC','waterfall',[['waterfall','Waterfall · gate berurutan'],['agile','Agile · iterasi dan review']]));
+byId('p13').source.push(S('SQLite','SELECT statement — SQL reference','https://www.sqlite.org/lang_select.html'));
+byId('p15').controls.push(I('sourceCount','Record sumber',100,10,250,10,'record'),I('synced','Record berhasil sinkron',96,0,250,1,'record'),I('integrationTarget','Target integrasi',95,50,100,1,'%'));
+byId('p06').caseText='Starbucks menerangkan Smart Queue sebagai algoritme penjadwalan pickup yang menyeimbangkan pesanan. Sumber tidak menyatakan algoritme itu model AI; lab berikut adalah ekstensi AI hipotetis yang menguji ketidakpastian permintaan dan review manusia, bukan meniru algoritme atau angka perusahaan.';
