@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {modules,getDefault} from '../modules.mjs';import {solve,pivotRows} from '../simulation.mjs';
+test('exact regular meeting scope',()=>assert.deepEqual(modules.map(m=>m.id),['p01','p02','p03','p04','p05','p06','p07','p09','p10','p11','p12','p13','p14','p15']));
+for(const m of modules)test(m.id+' controls and finite outputs',()=>{const d=getDefault(m),r=solve(m.id,d);assert.ok(r.metrics.length>=3&&r.bars.length&&r.insight);for(const c of m.controls){const variants=c.type==='range'?[c.min,c.max]:c.type==='check'?[!c.value]:c.options.map(x=>x[0]);assert.ok(variants.some(v=>JSON.stringify(solve(m.id,{...d,[c.key]:v}))!==JSON.stringify(r)),c.key);for(const v of variants){const x=solve(m.id,{...d,[c.key]:v});assert.ok(x.bars.every(b=>Number.isFinite(b.value)));assert.doesNotMatch(JSON.stringify(x),/NaN|Infinity|undefined/);}}});
+test('P01 expected default and complete failure',()=>{assert.equal(solve('p01',{n:100,fail:8,aov:25000}).metrics[0].value,'92');assert.equal(solve('p01',{n:100,fail:100,aov:25000}).metrics[0].value,'0')});
+test('P11 conflict and payment violation',()=>{const d=getDefault(modules.find(m=>m.id==='p11'));assert.equal(solve('p11',{...d,start:13,deposit:10}).metrics[2].value,'2/4')});

@@ -1,0 +1,13 @@
+# Lab SIM — ADI 205 / MGN 303
+Satu portal pembelajaran Sistem Informasi Manajemen untuk 14 pertemuan reguler (P01–P07, P09–P15). P08 UTS dan P16 UAS tidak dimuat. Setiap modul berisi konteks kasus nyata dengan sumber resmi, parameter yang dapat diubah, hasil perhitungan, grafik, interpretasi, bagan editable Draw.io dan tangkapan layar simulator.
+
+Seluruh angka dan data transaksi dalam simulasi adalah sintetis, bukan data organisasi dalam kasus nyata, dan bukan dasar keputusan bisnis aktual. Tidak ada akun pengguna, pelacakan, pengumpulan informasi mahasiswa, kredensial, maupun file sumber berhak cipta dari penerbit. Sumber primer ditautkan pada setiap modul.
+
+## Menjalankan di lokal
+Jalankan `python3 -m http.server 8767`, kemudian buka http://127.0.0.1:8767/ . Tidak diperlukan dependensi JavaScript tambahan.
+
+## Pengujian
+`node --test tests/models.test.mjs` memeriksa cakupan pertemuan, perubahan kontrol, output matematis dan kondisi batas.
+`node tests/generate-diagrams.mjs` menghasilkan bagan SVG dan sumber Draw.io asli.
+
+Repositori ini terpisah dari [SIM Praktik Wisata](https://github.com/yeriksinggalen/sim-praktik-wisata), yang merupakan materi pendamping.
